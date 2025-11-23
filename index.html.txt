@@ -1,0 +1,282 @@
+,,,,,,PE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Empresa Pro - Dashboard e Portfólio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        header {
+            background: #0a0a0a;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header img { height: 50px; }
+        nav a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(to right, #007bff, #00d4ff);
+            color: white;
+        }
+
+        /* DASHBOARD */
+        .dashboard {
+            margin: 50px auto;
+            max-width: 1100px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        .dash-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .dash-number {
+            font-size: 40px;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        /* PORTFÓLIO */
+        .portfolio {
+            margin: 60px auto;
+            max-width: 1100px;
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .port-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .port-item img {
+            width: 100%;
+        }
+        .port-item p {
+            padding: 15px;
+        }
+
+        /* ORÇAMENTO AUTOMÁTICO */
+        .orcamento {
+            margin: 60px auto;
+            max-width: 700px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .orcamento select, .orcamento input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        #resultadoPreco {
+            font-size: 28px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        footer {
+            background: #0a0a0a;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Logo_TV_2015.png">
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#orcamento">Orçamento</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Dashboard • Portfólio • Orçamento Automático</h1>
+    <p>Sistema completo para vender serviços com nível profissional.</p>
+</section>
+
+<!-- DASHBOARD -->
+<h2 class="section-title" id="dashboard" style="text-align:center; margin-top:40px; font-size:32px;">Dashboard</h2>
+<section class="dashboard">
+    <div class="dash-card"><span class="dash-number">32</span><p>Projetos entregues</p></div>
+    <div class="dash-card"><span class="dash-number">14</span><p>Clientes ativos</p></div>
+    <div class="dash-card"><span class="dash-number">5</span><p>Projetos em andamento</p></div>
+    <div class="dash-card"><span class="dash-number">98%</span><p>Satisfação</p></div>
+</section>
+
+<!-- PORTFÓLIO -->
+<h2 class="section-title" id="portfolio" style="text-align:center; margin-top:40px; font-size:32px;">Portfólio</h2>
+<section class="portfolio">
+    <div class="portfolio-grid">
+        <div class="port-item"><img src="https://picsum.photos/600/400?1"><p>Site para academia</p></div>
+        <div class="port-item"><img src="https://picsum.photos/600/400?2"><p>Landing page de marketing</p></div>
+        <div class="port-item"><img src="https://picsum.photos/600/400?3"><p>Site institucional</p></div>
+    </div>
+</section>
+
+<!-- ORÇAMENTO AUTOMÁTICO -->
+<h2 class="section-title" id="orcamento" style="text-align:center; margin-top:40px; font-size:32px;">Orçamento Automático</h2>
+<section class="orcamento">
+    <label>Tipo de site:</label>
+    <select id="tipoSite">
+        <option value="500">Landing Page - R$ 500</option>
+        <option value="800">Site Completo - R$ 800</option>
+        <option value="1500">E-commerce - R$ 1500</option>
+    </select>
+
+    <label>Prazo desejado (dias):</label>
+    <input id="prazo" type="number" min="1" value="7" />
+
+    <div id="resultadoPreco">R$ 500</div>
+</section>
+
+<script>
+    const tipoSite = document.getElementById("tipoSite");
+    const prazo = document.getElementById("prazo");
+    const res = document.getElementById("resultadoPreco");
+
+    function calcular() {
+        let base = Number(tipoSite.value);
+        let tempo = Number(prazo.value);
+        let extra = tempo < 5 ? 200 : 0;
+        res.textContent = "R$ " + (base + extra);
+    }
+
+    tipoSite.onchange = calcular;
+    prazo.oninput = calcular;
+</script>
+
+<footer>
+    © 2025 - Empresa Pro. Sistema completo profissional.
+</footer>
+
+
+<!-- DARK MODE TOGGLE -->
+<button id="darkToggle" style="position:fixed; bottom:20px; right:20px; padding:12px 18px; border:none; background:#111; color:white; border-radius:10px; cursor:pointer; z-index:1000;">🌙 Modo Escuro</button>
+
+<!-- GRÁFICOS (CHART.JS) -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<section style="max-width:900px; margin:60px auto; background:white; padding:30px; border-radius:15px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+    <h2 style="text-align:center; margin-bottom:20px;">Gráfico de Crescimento</h2>
+    <canvas id="graficoVendas"></canvas>
+</section>
+
+<script>
+// GRÁFICO
+const ctx = document.getElementById('graficoVendas');
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'],
+        datasets: [{
+            label: 'Projetos Finalizados',
+            data: [3, 5, 7, 10, 14, 20],
+            borderWidth: 3
+        }]
+    },
+});
+
+// MODO ESCURO
+const toggle = document.getElementById("darkToggle");
+toggle.onclick = () => {
+    document.body.classList.toggle("dark");
+};
+</script>
+
+<style>
+/* DARK MODE */
+.dark { background:#0d0d0d; color:white; }
+.dark header { background:#000; }
+.dark .dash-card, .dark .port-item, .dark .orcamento, .dark section { background:#1a1a1a !important; color:white; }
+.dark footer { background:#000; }
+.dark select, .dark input, .dark textarea { background:#333; color:white; border:1px solid #666; }
+</style>
+
+<!-- ÁREA DO CLIENTE (LOGIN SIMPLES) -->
+<section id="login" style="max-width:400px; margin:60px auto; background:white; padding:30px; border-radius:15px; box-shadow:0 4px 12px rgba(0,0,0,0.1); text-align:center;">
+    <h2>Área do Cliente</h2>
+    <input type="text" id="user" placeholder="Usuário" style="margin-top:15px; width:100%; padding:12px;">
+    <input type="password" id="pass" placeholder="Senha" style="margin-top:10px; width:100%; padding:12px;">
+    <button onclick="login()" style="margin-top:15px; width:100%; padding:12px;">Entrar</button>
+    <p id="loginMsg" style="margin-top:10px; font-weight:bold;"></p>
+</section>
+
+<script>
+function login() {
+    let u = document.getElementById('user').value;
+    let p = document.getElementById('pass').value;
+    if(u === 'admin' && p === '1234') {
+        document.getElementById('loginMsg').textContent = 'Acesso Liberado ✔️';
+        document.getElementById('loginMsg').style.color = 'green';
+    } else {
+        document.getElementById('loginMsg').textContent = 'Dados incorretos ❌';
+        document.getElementById('loginMsg').style.color = 'red';
+    }
+}
+</script>
+
+<!-- PAYMENTS SECTION -->
+<section style="max-width:700px; margin:60px auto; background:white; padding:30px; border-radius:15px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+    <h2 style="text-align:center;">Pagamentos</h2>
+    <p style="text-align:center; margin-bottom:20px;">Escolha sua forma de pagamento:</p>
+
+    <div style="display:flex; gap:20px; justify-content:center; flex-wrap:wrap;">
+        <button onclick="pagarPix()" style="padding:12px 18px; border-radius:10px; border:none; background:#00b300; color:white;">Pagar com PIX</button>
+        <button onclick="pagarStripe()" style="padding:12px 18px; border-radius:10px; border:none; background:#0066ff; color:white;">Pagar com Stripe</button>
+        <button onclick="pagarPagBank()" style="padding:12px 18px; border-radius:10px; border:none; background:#ffcc00; color:black;">Pagar com PagBank</button>
+    </div>
+
+    <p id="payMsg" style="text-align:center; margin-top:20px; font-weight:bold;"></p>
+</section>
+
+<script>
+function pagarPix() {
+    document.getElementById('payMsg').textContent = 'Gerando QR CODE PIX...';
+}
+function pagarStripe() {
+    document.getElementById('payMsg').textContent = 'Redirecionando para Stripe...';
+}
+function pagarPagBank() {
+    document.getElementById('payMsg').textContent = 'Abrindo pagamento PagBank...';
+}
+</script>
+
+</body>
+</html>
